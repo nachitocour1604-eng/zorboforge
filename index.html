@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webs de ejemplo ZORBO FORGE</title>
+<meta name="claude:search" content="Escaparate de webs de ejemplo de un estudio de diseño web: un restaurante, una barbería con citas online, una empresa de reformas con calculadora y una tienda online de café. Cada tarjeta enlaza a la demo y dice qué paquete y precio se le parece.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work con chispa: un escaparate de estudio, claro y vendedor
+   IDEA el muestrario de un estudio: cada web como una tarjeta de su propio color
+   PICTURE cuatro tarjetas grandes, cada una con el color y la mini escena de su demo
+   COLOUR blanco y negro, cada tarjeta con el color de su demo
+   TYPE Space Grotesk + Inter
+   LAYOUT portátil: título arriba y rejilla de 2x2; móvil: una columna */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e10);--ink:light-dark(#111,#f2f2f2);--soft:light-dark(#5c5c63,#a8a8b0);--line:light-dark(#e4e4e8,#2a2a30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(36px,5.6vw,60px);max-width:14em}
+.lead{font-size:18px;color:var(--soft);max-width:40em;margin:14px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:32px}
+.c{border-radius:22px;overflow:hidden;color:#fff;display:flex;flex-direction:column;text-decoration:none;transition:transform .2s}
+.c:hover{transform:translateY(-3px)}
+.c:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c svg{display:block;width:100%;height:auto}
+.cb{padding:20px 22px 22px;display:grid;gap:8px;flex:1;align-content:start}
+.cb h2{font-size:26px}
+.cb p{margin:0;opacity:.9}
+.pk{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pk span{background:rgba(255,255,255,.18);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:500;white-space:nowrap}
+.go{margin-top:8px;font-weight:700}
+.note{color:var(--soft);font-size:15px;margin-top:28px;max-width:52em}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.c{transition:none}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <h1>Webs de ejemplo de ZORBO FORGE</h1>
+  <p class="lead">Cuatro demos de negocios inventados para que veas cómo trabajamos. Ábrelas desde el móvil: están hechas primero para él.</p>
+  <div class="grid">
+    <a class="c" style="background:#d7392a" href="restaurante/">
+      <svg viewBox="0 0 600 220" aria-hidden="true"><rect width="600" height="220" fill="#c12f21"/><rect x="150" y="150" width="300" height="70" rx="8" fill="#22160f"/><g fill="#f2b630"><path d="M200 150c-6-30 18-40 12-70 22 22 26 46 14 70z"/><path d="M290 150c-8-34 22-46 14-84 26 28 30 58 16 84z"/><path d="M380 150c-6-28 16-38 10-66 22 22 24 44 14 66z"/></g><line x1="120" y1="120" x2="480" y2="120" stroke="#eee" stroke-width="5" stroke-linecap="round"/><g fill="#8b3b22"><rect x="170" y="102" width="40" height="36" rx="9"/><rect x="270" y="102" width="40" height="36" rx="9"/><rect x="370" y="102" width="40" height="36" rx="9"/></g><g fill="#4f6b25"><rect x="222" y="106" width="34" height="30" rx="14"/><rect x="322" y="106" width="34" height="30" rx="14"/></g></svg>
+      <div class="cb"><h2>Restaurante</h2><p>Carta por categorías con alérgenos, horario que dice si está abierto ahora y reserva de mesa.</p><div class="pk"><span>Landing Exprés 288 €</span><span>Carta QR 135 €</span><span>Web Profesional 810 €</span></div><span class="go">Ver la demo →</span></div>
+    </a>
+    <a class="c" style="background:#111" href="barberia/">
+      <svg viewBox="0 0 600 220" aria-hidden="true"><rect width="600" height="220" fill="#0b0b0c"/><defs><pattern id="s" width="60" height="40" patternUnits="userSpaceOnUse" patternTransform="skewY(-30)"><rect width="60" height="40" fill="#fff"/><rect width="60" height="10" fill="#c8102e"/><rect y="20" width="60" height="10" fill="#1f4fd1"/></pattern></defs><rect x="270" y="30" width="60" height="160" rx="8" fill="url(#s)"/><rect x="260" y="20" width="80" height="14" rx="5" fill="#ccc"/><rect x="260" y="186" width="80" height="14" rx="5" fill="#ccc"/><g fill="#1b1b1e"><rect x="40" y="60" width="64" height="44" rx="8"/><rect x="112" y="60" width="64" height="44" rx="8"/><rect x="424" y="60" width="64" height="44" rx="8"/><rect x="496" y="60" width="64" height="44" rx="8" stroke="#c8102e" stroke-width="3"/><rect x="40" y="114" width="64" height="44" rx="8"/><rect x="112" y="114" width="64" height="44" rx="8" stroke="#c8102e" stroke-width="3"/><rect x="424" y="114" width="64" height="44" rx="8"/><rect x="496" y="114" width="64" height="44" rx="8"/></g></svg>
+      <div class="cb"><h2>Barbería</h2><p>Precios claros y cita online paso a paso: servicio, barbero, día y hora libre.</p><div class="pk"><span>Web Profesional 810 €</span><span>Reservas y avisos 630 €</span></div><span class="go">Ver la demo →</span></div>
+    </a>
+    <a class="c" style="background:#1e2a33" href="reformas/">
+      <svg viewBox="0 0 600 220" aria-hidden="true"><rect width="600" height="220" fill="#ff5a1f"/><rect x="40" y="40" width="520" height="180" fill="#5b6b76"/><rect x="56" y="56" width="250" height="164" fill="#f3e9de"/><rect x="320" y="56" width="120" height="164" fill="#e9f1f3"/><rect x="454" y="56" width="90" height="164" fill="#efe7dc"/><rect x="72" y="140" width="218" height="70" fill="#1e2a33"/><rect x="72" y="130" width="218" height="12" fill="#f2f2f2"/><g stroke="#ffc82c" stroke-width="5"><path d="M470 220V80M530 220V80M470 120h60M470 170h60"/></g><rect x="340" y="150" width="80" height="60" rx="26" fill="#fff"/><rect y="206" width="600" height="14" fill="#ffc82c"/></svg>
+      <div class="cb"><h2>Reformas</h2><p>Calculadora de presupuesto orientativo, antes y después deslizable y petición de visita.</p><div class="pk"><span>Web Profesional 810 €</span><span>Calculadora: a medida</span></div><span class="go">Ver la demo →</span></div>
+    </a>
+    <a class="c" style="background:#2340c9" href="cafe/">
+      <svg viewBox="0 0 600 220" aria-hidden="true"><rect width="600" height="220" fill="#1d36ad"/><g><path d="M90 60h100l-6 150h-88z" fill="#c8102e"/><path d="M220 40h120l-7 170h-106z" fill="#2a9d8f"/><path d="M370 60h100l-6 150h-88z" fill="#f2a541"/><path d="M490 76h80l-5 134h-70z" fill="#7b2cbf"/></g><g fill="#fff"><rect x="110" y="110" width="60" height="50" rx="5"/><rect x="246" y="96" width="68" height="60" rx="5"/><rect x="390" y="110" width="60" height="50" rx="5"/><rect x="506" y="118" width="48" height="42" rx="5"/></g><circle cx="560" cy="34" r="18" fill="#ffb3c7"/><text x="560" y="40" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="16" fill="#1a1430">2</text></svg>
+      <div class="cb"><h2>Tienda online</h2><p>Catálogo con filtros, formato y molienda, carrito con barra de envío gratis y pago.</p><div class="pk"><span>Tienda Start 1.080 €</span><span>Tienda Pro 2.160 €</span></div><span class="go">Ver la demo →</span></div>
+    </a>
+  </div>
+  <p class="note">Precios de lanzamiento (10 % de descuento ya aplicado) válidos hasta el 31/01/2027, sin cuotas de mantenimiento. Los negocios, textos y precios de las demos son inventados. Pide la tuya en zorbo.proyecto@gmail.com.</p>
+</div></section>
+</body>
+</html>

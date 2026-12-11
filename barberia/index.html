@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navaja Norte barbería</title>
+<meta name="claude:search" content="Web de ejemplo de una barbería, hecha como demo. Muestra servicios con precio y duración, un sistema de cita online paso a paso (servicio, barbero, día y hora), el equipo y el horario. Estilo de rótulo clásico de barbería en blanco y negro con las franjas roja y azul del poste.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday con oficio: barbería de barrio seria y moderna
+   IDEA el rótulo de cristal pintado y el poste giratorio de barbería
+   PICTURE poste de barbero grande con franjas animadas y sillón, junto al reservador
+   COLOUR blanco y negro, rojo poste #c8102e, azul poste #1f4fd1
+   TYPE Anton + Inter
+   LAYOUT portátil: hero negro con título y poste; luego el reservador ocupa el centro; móvil: título, poste, botón y reservador en columna */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f10);--ink:light-dark(#111111,#f3f3f3);--soft:light-dark(#5d5d62,#a9a9b0);--red:#c8102e;--redt:light-dark(#c8102e,#ff4d63);--blue:light-dark(#1f4fd1,#6d93ff);--card:light-dark(#f3f3f4,#1b1b1e);--line:light-dark(#dedee2,#2e2e33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:.005em}
+h2{font-size:clamp(32px,5vw,50px);margin-bottom:12px}
+h3{font-size:22px}
+p{margin:0 0 12px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.demo{background:var(--red);color:#fff;font-size:13px;text-align:center;padding:6px 16px}
+header{position:sticky;top:0;z-index:20;background:#0b0b0c;color:#fff;border-bottom:4px solid;border-image:repeating-linear-gradient(90deg,var(--red) 0 24px,#fff 24px 36px,#1f4fd1 36px 60px,#fff 60px 72px) 4}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto;position:relative}
+.logo{font-family:Anton,sans-serif;font-size:24px;text-decoration:none;color:#fff;white-space:nowrap}
+.links{display:flex;gap:22px;align-items:center}
+.links a{text-decoration:none;font-weight:500}
+.links a:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:8px;border:0;font:700 16px Inter,sans-serif;text-decoration:none;cursor:pointer;background:var(--red);color:#fff}
+.btn:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.menu-btn{display:none;background:none;border:0;color:#fff;width:46px;height:46px;cursor:pointer}
+.hero{background:#0b0b0c;color:#fff;padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(52px,9vw,110px);text-transform:uppercase}
+.hero h1 em{font-style:normal;color:#fff;-webkit-text-stroke:0}
+.hero p{font-size:18px;color:#cfcfd4;max-width:32em;margin:18px 0 24px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:30px}
+.stats b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:30px}
+.stats span{color:#a9a9b0;font-size:14px}
+.pole{width:100%;max-width:360px;height:auto;justify-self:center;display:block}
+@keyframes sp{to{transform:translateY(-60px)}}
+.stripes{animation:sp 2.4s linear infinite}
+@media (prefers-reduced-motion:reduce){.stripes{animation:none}html{scroll-behavior:auto}}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.s{background:var(--card);border-radius:14px;padding:20px;display:grid;gap:6px;align-content:start}
+.s .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.s .pr{font-family:Anton,sans-serif;font-size:26px;white-space:nowrap}
+.s .min{color:var(--soft);font-size:14px;white-space:nowrap}
+.s p{color:var(--soft);font-size:15px;margin:0}
+.book{background:var(--card)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 20px}
+.steps span{font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--bg);color:var(--soft)}
+.steps span.on{background:var(--ink);color:var(--bg)}
+.panel{background:var(--bg);border-radius:16px;padding:clamp(16px,3vw,28px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px}
+.grp{margin-bottom:22px}
+.grp h3{font-family:Inter,sans-serif;font-weight:700;font-size:17px;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;text-align:left}
+.opt small{display:block;color:var(--soft);font-size:13px}
+.opt[aria-pressed=true]{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent)}
+.opt:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.days .opt{flex:none;width:72px;text-align:center;scroll-snap-align:start}
+.days .opt b{display:block;font-size:20px}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.times .opt{text-align:center;font-variant-numeric:tabular-nums}
+.sum{background:#0b0b0c;color:#fff;border-radius:14px;padding:20px;align-self:start;position:sticky;top:90px}
+.sum h3{margin-bottom:10px}
+.sum dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0 0 16px}
+.sum dt{color:#a9a9b0;font-size:14px}
+.sum dd{margin:0;font-weight:500;text-align:right}
+.sum .tot{font-family:Anton,sans-serif;font-size:32px}
+.sum label{display:grid;gap:4px;font-size:14px;color:#cfcfd4;margin-bottom:10px}
+.sum input{font:16px Inter,sans-serif;min-height:46px;padding:10px 12px;border-radius:8px;border:1px solid #3a3a40;background:#18181b;color:#fff}
+.sum .btn{width:100%}
+.done{display:none;margin-top:12px;background:#1f4fd1;border-radius:10px;padding:14px;font-size:15px}
+.done.show{display:block}
+.err{color:#ff8f9e;font-size:14px;min-height:1.2em;margin:4px 0 8px}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.m{text-align:left}
+.m svg{width:100%;height:auto;border-radius:14px;display:block;margin-bottom:10px}
+.m p{color:var(--soft);font-size:15px}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.info .s b{font-size:18px}
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours td{padding:6px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;white-space:nowrap}
+footer{background:#0b0b0c;color:#cfcfd4;padding:36px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:15px}
+footer b{color:#fff}
+@media (max-width:900px){.panel{grid-template-columns:minmax(0,1fr)}.sum{position:static}.info{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.pole{max-width:240px;order:-1}.team{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.menu-btn{display:block}.links{display:none;position:absolute;left:0;right:0;top:100%;background:#0b0b0c;flex-direction:column;align-items:stretch;gap:0;padding:8px max(5vw,16px) 16px}.links.open-m{display:flex}.links a{padding:12px 0;border-bottom:1px solid #2a2a2e}.links .btn{margin-top:10px}}
+@media (max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.team,.svc{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="demo">Web de ejemplo hecha por ZORBO FORGE. Barbería, equipo y datos inventados para la demo. <a href="../" style="color:inherit;text-decoration:underline;white-space:nowrap">Ver más ejemplos</a></div>
+<header>
+  <nav class="nav" aria-label="Principal">
+    <a class="logo" href="#inicio">NAVAJA NORTE</a>
+    <button class="menu-btn" id="mbtn" aria-label="Abrir menú" aria-expanded="false"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="links" id="links">
+      <a href="#servicios">Servicios</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#info">Dónde estamos</a>
+      <a class="btn" href="#cita">Pedir cita</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>Corte limpio.<br>Sin esperas.</h1>
+      <p>Barbería de barrio con técnica de escuela. Reserva tu hora en 30 segundos y llega justo a tu turno.</p>
+      <div class="cta"><a class="btn" href="#cita">Reservar ahora</a><a class="btn alt" href="#servicios">Ver precios</a></div>
+      <div class="stats">
+        <div><b>3</b><span>barberos</span></div>
+        <div><b>6 días</b><span>abiertos a la semana</span></div>
+        <div><b>Desde 12 €</b><span>corte infantil</span></div>
+      </div>
+    </div>
+    <svg class="pole" viewBox="0 0 200 420" role="img" aria-label="Poste de barbería con franjas rojas y azules">
+      <defs>
+        <clipPath id="tube"><rect x="62" y="70" width="76" height="270" rx="10"/></clipPath>
+        <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity=".25"/></linearGradient>
+        <linearGradient id="chrome" x1="0" x2="1"><stop offset="0" stop-color="#8d8d94"/><stop offset=".4" stop-color="#f4f4f6"/><stop offset="1" stop-color="#6e6e75"/></linearGradient>
+        <pattern id="str" width="76" height="60" patternUnits="userSpaceOnUse" patternTransform="skewY(-30)"><rect width="76" height="60" fill="#fff"/><rect y="0" width="76" height="16" fill="#c8102e"/><rect y="30" width="76" height="16" fill="#1f4fd1"/></pattern>
+      </defs>
+      <ellipse cx="100" cy="408" rx="70" ry="8" fill="#000" opacity=".4"/>
+      <circle cx="100" cy="40" r="30" fill="url(#chrome)"/>
+      <rect x="50" y="56" width="100" height="18" rx="6" fill="url(#chrome)"/>
+      <g clip-path="url(#tube)"><g class="stripes"><rect x="40" y="0" width="120" height="460" fill="url(#str)"/></g></g>
+      <rect x="62" y="70" width="76" height="270" rx="10" fill="url(#glass)"/>
+      <rect x="50" y="336" width="100" height="18" rx="6" fill="url(#chrome)"/>
+      <rect x="88" y="354" width="24" height="44" fill="url(#chrome)"/>
+      <rect x="66" y="394" width="68" height="12" rx="6" fill="url(#chrome)"/>
+    </svg>
+  </div>
+</section>
+
+<section class="band" id="servicios"><div class="wrap">
+  <h2>Servicios y precios</h2>
+  <p>Todos los servicios incluyen lavado y peinado. Pago con tarjeta, Bizum o efectivo.</p>
+  <div class="svc" id="svc"></div>
+</div></section>
+
+<section class="band book" id="cita"><div class="wrap">
+  <h2>Pide tu cita</h2>
+  <div class="steps" id="steps"><span>1 · Servicio</span><span>2 · Barbero</span><span>3 · Día</span><span>4 · Hora</span></div>
+  <div class="panel">
+    <div>
+      <div class="grp"><h3>¿Qué te hacemos?</h3><div class="opts" id="o-svc"></div></div>
+      <div class="grp"><h3>¿Con quién?</h3><div class="opts" id="o-bar"></div></div>
+      <div class="grp"><h3>¿Qué día?</h3><div class="days" id="o-day"></div></div>
+      <div class="grp"><h3>¿A qué hora?</h3><div class="times" id="o-time"></div></div>
+    </div>
+    <aside class="sum" aria-live="polite">
+      <h3>Tu cita</h3>
+      <dl id="sum"></dl>
+      <label>Nombre<input id="c-name" autocomplete="name"></label>
+      <label>Móvil<input id="c-tel" type="tel" inputmode="tel" autocomplete="tel"></label>
+      <p class="err" id="c-err" role="alert"></p>
+      <button class="btn" id="c-go">Confirmar cita</button>
+      <div class="done" id="c-done"></div>
+    </aside>
+  </div>
+</div></section>
+
+<section class="band" id="equipo"><div class="wrap">
+  <h2>El equipo</h2>
+  <div class="team" id="team"></div>
+</div></section>
+
+<section class="band" id="info" style="padding-top:0"><div class="wrap info">
+  <div class="s"><h3>Dónde</h3><p style="color:inherit">Avenida del Norte 52, local 3</p><p>Junto a la parada de bus 14. Aparcamiento en la misma calle.</p></div>
+  <div class="s"><h3>Horario</h3><table class="hours" id="hours"></table></div>
+  <div class="s"><h3>Contacto</h3><p style="color:inherit">Tel. 600 000 000</p><p>hola@navajanorte.example</p><p>Instagram @navajanorte</p></div>
+</div></section>
+
+<footer><div class="wrap">
+  <span><b>Navaja Norte</b> · Barbería · Aviso legal · Cookies</span>
+  <span>Demo diseñada por ZORBO FORGE · zorbo.proyecto@gmail.com</span>
+</div></footer>
+
+<script>
+{
+const svcs=[["Corte clásico",15,30,"Tijera y máquina, acabado a navaja."],["Corte + barba",22,45,"El combo completo, con toalla caliente."],["Arreglo de barba",10,20,"Perfilado y aceite de barba."],["Afeitado a navaja",14,30,"Ritual tradicional con espuma y toalla."],["Corte infantil",12,30,"Hasta 12 años."],["Degradado (fade)",17,40,"Skin fade o low fade, como lo pidas."]];
+const bars=[["Cualquiera","El primer hueco libre"],["Dani","Degradados y diseño"],["Marta","Tijera y cortes clásicos"],["Iván","Barbas y afeitado"]];
+const team=[["Dani","Especialista en degradados. Si traes foto, te lo clava.","#c8102e"],["Marta","Tijera de escuela. Cortes clásicos y pelo largo.","#1f4fd1"],["Iván","Barbas, afeitado a navaja y toalla caliente.","#111111"]];
+const hours=[["Lunes",[10,20]],["Martes",[10,20]],["Miércoles",[10,20]],["Jueves",[10,21]],["Viernes",[10,21]],["Sábado",[9,14]],["Domingo",null]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hm=h=>String(Math.floor(h)).padStart(2,"0")+":"+String(Math.round(h%1*60)).padStart(2,"0");
+const $=id=>document.getElementById(id);
+$("svc").innerHTML=svcs.map(([n,p,m,d])=>`<div class="s"><div class="top"><h3>${esc(n)}</h3><span class="pr">${p} €</span></div><span class="min">${m} min</span><p>${esc(d)}</p></div>`).join("");
+$("team").innerHTML=team.map(([n,d,c],i)=>`<div class="m"><svg viewBox="0 0 300 220" role="img" aria-label="Ilustración de ${esc(n)}"><rect width="300" height="220" fill="${c}"/><g fill="#fff" opacity=".12">${Array.from({length:8},(_,k)=>`<rect x="${k*44-40}" y="0" width="16" height="220" transform="skewX(-20)"/>`).join("")}</g><ellipse cx="150" cy="240" rx="92" ry="70" fill="#1a1a1a"/><rect x="132" y="138" width="36" height="34" fill="#e0b394"/><ellipse cx="150" cy="106" rx="46" ry="54" fill="#efc4a4"/><path d="M104 96c0-40 22-58 46-58s48 16 46 58c-8-18-22-26-46-26s-38 8-46 26z" fill="${i===1?"#6b3b1f":"#1a1a1a"}"/>${i===2?'<path d="M108 118c6 44 24 54 42 54s36-10 42-54c-10 14-24 18-42 18s-32-4-42-18z" fill="#1a1a1a"/>':""}${i===1?'<path d="M104 96c-6 40-4 70 4 86l12-4c-6-22-6-50 0-70z" fill="#6b3b1f"/><path d="M196 96c6 40 4 70-4 86l-12-4c6-22 6-50 0-70z" fill="#6b3b1f"/>':""}<circle cx="132" cy="108" r="4" fill="#1a1a1a"/><circle cx="168" cy="108" r="4" fill="#1a1a1a"/></svg><h3>${esc(n)}</h3><p>${esc(d)}</p></div>`).join("");
+const now=new Date(),dow=(now.getDay()+6)%7;
+$("hours").innerHTML=hours.map(([d,h],i)=>`<tr${i===dow?' style="font-weight:700"':""}><td>${d}</td><td>${h?hm(h[0])+"–"+hm(h[1]):"Cerrado"}</td></tr>`).join("");
+const S={svc:1,bar:0,day:1,time:null};
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const days=[];for(let i=0;days.length<10;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);const h=hours[(d.getDay()+6)%7][1];if(h)days.push(d)}
+const taken={};days.forEach((d,i)=>{taken[i]=new Set();for(let k=0;k<22;k++)if(rnd()<.35)taken[i].add(k)});
+const slotsFor=i=>{const d=days[i],h=hours[(d.getDay()+6)%7][1],out=[];let k=0;for(let t=h[0];t<h[1]-.4;t+=.5,k++){let past=i===0&&days[0].toDateString()===now.toDateString()&&t<=now.getHours()+now.getMinutes()/60+.5;if(S.bar===0&&k%3===0)past=past;out.push([t,past||taken[i].has((k+S.bar*3)%22)])}return out};
+const wd=d=>d.toLocaleDateString("es-ES",{weekday:"short"}).replace(".","");
+const render=()=>{
+  $("o-svc").innerHTML=svcs.map(([n,p,m],i)=>`<button class="opt" aria-pressed="${S.svc===i}" data-k="svc" data-v="${i}">${esc(n)}<small>${p} € · ${m} min</small></button>`).join("");
+  $("o-bar").innerHTML=bars.map(([n,d],i)=>`<button class="opt" aria-pressed="${S.bar===i}" data-k="bar" data-v="${i}">${esc(n)}<small>${esc(d)}</small></button>`).join("");
+  $("o-day").innerHTML=days.map((d,i)=>`<button class="opt" aria-pressed="${S.day===i}" data-k="day" data-v="${i}">${wd(d)}<b>${d.getDate()}</b><small>${d.toLocaleDateString("es-ES",{month:"short"}).replace(".","")}</small></button>`).join("");
+  $("o-time").innerHTML=S.day===null?'<p style="color:var(--soft);grid-column:1/-1">Elige primero un día.</p>':slotsFor(S.day).map(([t,x])=>`<button class="opt" ${x?"disabled":""} aria-pressed="${S.time===t}" data-k="time" data-v="${t}">${hm(t)}</button>`).join("");
+  const sv=S.svc!==null?svcs[S.svc]:null;
+  $("sum").innerHTML=`<dt>Servicio</dt><dd>${sv?esc(sv[0]):"—"}</dd><dt>Barbero</dt><dd>${esc(bars[S.bar][0])}</dd><dt>Día</dt><dd>${S.day!==null?days[S.day].toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}):"—"}</dd><dt>Hora</dt><dd>${S.time!==null?hm(S.time):"—"}</dd><dt>Total</dt><dd class="tot">${sv?sv[1]+" €":"—"}</dd>`;
+  const done=[S.svc!==null,true,S.day!==null,S.time!==null];
+  [...$("steps").children].forEach((s,i)=>s.classList.toggle("on",done[i]));
+  $("c-go").disabled=!(done[0]&&done[2]&&done[3]);
+};
+document.querySelector(".panel").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;const k=b.dataset.k,v=Number(b.dataset.v);S[k]=v;if(k==="day"||k==="bar")S.time=null;$("c-done").classList.remove("show");render()});
+$("c-go").addEventListener("click",()=>{
+  const n=$("c-name").value.trim(),t=$("c-tel").value.replace(/\s/g,"");
+  if(!n||!/^\+?\d{9,13}$/.test(t)){$("c-err").textContent="Pon tu nombre y un móvil válido.";return}
+  $("c-err").textContent="";
+  $("c-done").innerHTML=`<b>¡Hecho, ${esc(n)}!</b> Te esperamos el ${days[S.day].toLocaleDateString("es-ES",{weekday:"long",day:"numeric"})} a las ${hm(S.time)}. Te llegará un recordatorio el día antes.<br><small>Demo: en la web real la cita entra en la agenda del negocio y se bloquea el hueco.</small>`;
+  $("c-done").classList.add("show");
+});
+render();
+const mb=$("mbtn"),ln=$("links");
+mb.addEventListener("click",()=>{const o=ln.classList.toggle("open-m");mb.setAttribute("aria-expanded",o)});
+ln.addEventListener("click",e=>{if(e.target.closest("a")){ln.classList.remove("open-m");mb.setAttribute("aria-expanded","false")}});
+}
+</script>
+</body>
+</html>

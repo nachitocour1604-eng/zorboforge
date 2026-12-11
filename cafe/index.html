@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tueste Lento tienda</title>
+<meta name="claude:search" content="Tienda online de ejemplo de un tostador de café de especialidad, hecha como demo. Se filtran cafés por tueste, se elige formato y molienda, se añaden al carrito con barra de envío gratis y se simula el pago. Estilo de bolsas de café ilustradas en azul cobalto, rosa y marrón tostado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday con gusto: tostador pequeño, cercano y sin postureo
+   IDEA las bolsas de café con etiqueta impresa, cada origen con su color
+   PICTURE fila de bolsas ilustradas sobre campo azul, la del medio protagonista
+   COLOUR blanco, azul cobalto dominante, rosa de apoyo, marrón tostado de acento
+   TYPE Unbounded + DM Sans
+   LAYOUT portátil: banda azul con título arriba y bolsas debajo a lo ancho; luego tienda en rejilla de 3; móvil: título, bolsas, filtros y productos en una columna; carrito como panel lateral */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1220);--ink:light-dark(#1a1430,#f0eefb);--soft:light-dark(#5f5a74,#aeaac4);--co:#2340c9;--cot:light-dark(#2340c9,#8ea0ff);--pk:#ffb3c7;--br:#6b3a1e;--card:light-dark(#f4f3fa,#191d30);--line:light-dark(#e1def0,#2c3150)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4.4vw,44px);margin-bottom:12px}
+h3{font-size:18px;font-weight:600}
+p{margin:0 0 12px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.demo{background:var(--pk);color:#1a1430;font-size:13px;text-align:center;padding:6px 16px}
+header{position:sticky;top:0;z-index:20;background:var(--co);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.logo{font-family:Unbounded,sans-serif;font-weight:800;font-size:20px;text-decoration:none;white-space:nowrap}
+.links{display:flex;gap:20px;align-items:center}
+.links a{text-decoration:none;font-weight:500}
+.links a:hover{text-decoration:underline}
+.cartbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:#fff;color:var(--co);font:700 16px "DM Sans",sans-serif;cursor:pointer}
+.cartbtn b{background:var(--co);color:#fff;border-radius:999px;min-width:24px;height:24px;display:inline-grid;place-items:center;font-size:13px;padding:0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:700 16px "DM Sans",sans-serif;text-decoration:none;cursor:pointer;background:var(--co);color:#fff}
+.btn:hover{filter:brightness(1.12)}
+.btn.pk{background:var(--pk);color:#1a1430}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
+.hero{background:var(--co);color:#fff;padding:clamp(28px,5vw,56px) max(5vw,16px) 0;overflow:hidden}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.hero h1{font-size:clamp(36px,6.4vw,76px)}
+.hero p{font-size:18px;color:#dfe4ff;margin:0 0 18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.bags{display:block;width:100%;height:auto;margin-top:28px}
+.ticker{background:var(--br);color:#ffe6d6;overflow:hidden;white-space:nowrap;font-weight:700;padding:10px 0}
+.ticker div{display:inline-block;padding-left:100%;animation:tk 28s linear infinite}
+@keyframes tk{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.ticker div{animation:none;padding-left:16px}html{scroll-behavior:auto}}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 24px}
+.f{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 15px "DM Sans",sans-serif;cursor:pointer}
+.f[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.shop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.p{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.p svg{display:block;width:100%;height:auto}
+.pb{padding:16px 18px 18px;display:grid;gap:8px;flex:1;align-content:start}
+.pb .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pb .pr{font-weight:700;font-size:20px;white-space:nowrap}
+.notes{color:var(--soft);font-size:15px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.meta span{font-size:13px;padding:2px 9px;border-radius:999px;background:var(--bg);color:var(--soft)}
+.sel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:4px}
+select{font:16px "DM Sans",sans-serif;min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.p .btn{margin-top:4px;width:100%}
+.added{background:var(--pk)!important;color:#1a1430!important}
+.empty{color:var(--soft);grid-column:1/-1}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.how div{border-top:3px solid var(--co);padding-top:14px}
+.how p{color:var(--soft);font-size:15px;margin:6px 0 0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--cot)}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft)}
+.news{background:var(--pk);color:#1a1430;border-radius:20px;padding:clamp(20px,4vw,40px)}
+.news form{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.news input{flex:1 1 220px;font:16px "DM Sans",sans-serif;min-height:48px;padding:0 14px;border-radius:999px;border:0;background:#fff;color:#1a1430}
+.news .msg{font-weight:700;margin-top:10px;min-height:1.2em}
+.drawer{position:fixed;inset:0;z-index:50;display:none}
+.drawer.open{display:block}
+.shade{position:absolute;inset:0;background:rgba(10,8,30,.5)}
+.dp{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.2)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.x{width:44px;height:44px;border:0;background:var(--card);border-radius:50%;font-size:22px;cursor:pointer;color:var(--ink)}
+.ship{padding:14px 18px;background:var(--card);font-size:14px}
+.track{height:8px;border-radius:4px;background:var(--line);margin-top:8px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--co);transition:width .3s}
+.lines{flex:1;overflow-y:auto;padding:8px 18px}
+.li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.li .sw{width:52px;height:64px;border-radius:8px}
+.li small{color:var(--soft);display:block}
+.qty{display:flex;align-items:center;gap:4px;margin-top:4px}
+.qty button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
+.li .lp{font-weight:700;white-space:nowrap;text-align:right}
+.df{padding:16px 18px;border-top:1px solid var(--line);display:grid;gap:8px}
+.df .row{display:flex;justify-content:space-between;gap:12px}
+.df .tot{font-weight:700;font-size:20px}
+.paid{background:var(--co);color:#fff;border-radius:12px;padding:14px;font-size:15px;display:none}
+.paid.show{display:block}
+footer{background:#1a1430;color:#cfcbe4;padding:40px max(5vw,16px)}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;font-size:15px}
+footer h3{color:#fff;font-size:15px;margin-bottom:8px}
+footer p{margin:0 0 4px}
+@media (max-width:900px){.shop{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){.hero .top{grid-template-columns:minmax(0,1fr)}.links a{display:none}.how{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:540px){.shop{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="demo">Tienda de ejemplo hecha por ZORBO FORGE. Marca, cafés y precios inventados; el pago es simulado. <a href="../" style="color:inherit;text-decoration:underline;white-space:nowrap">Ver más ejemplos</a></div>
+<header>
+  <nav class="nav" aria-label="Principal">
+    <a class="logo" href="#inicio">Tueste Lento</a>
+    <div class="links">
+      <a href="#tienda">Tienda</a>
+      <a href="#como">Cómo tostamos</a>
+      <a href="#faq">Envíos</a>
+      <button class="cartbtn" id="openCart" aria-label="Abrir carrito"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.5 12h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Carrito <b id="count">0</b></button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="inicio"><div class="wrap">
+  <div class="top">
+    <h1>Café recién tostado, en tu puerta en 48 h.</h1>
+    <div>
+      <p>Tostamos cada martes y jueves en lotes de 12 kg. Lo que pides hoy sale del tostador esta semana, no de un almacén.</p>
+      <div class="cta"><a class="btn pk" href="#tienda">Ver los cafés</a></div>
+    </div>
+  </div>
+  <svg class="bags" viewBox="0 0 1200 340" role="img" aria-label="Cinco bolsas de café de colores con etiqueta">
+    <defs>
+      <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity=".18"/></linearGradient>
+      <g id="bag"><path d="M10 40h160l-8 280H18z"/><path d="M10 40l10-30h140l10 30z" opacity=".75"/></g>
+    </defs>
+    <ellipse cx="600" cy="330" rx="560" ry="14" fill="#000" opacity=".2"/>
+    <g id="bagrow"></g>
+  </svg>
+</div></section>
+<div class="ticker" aria-hidden="true"><div>Envío gratis desde 35 € · Tostado esta semana · Molemos para tu cafetera · Pago seguro con tarjeta y Bizum · Envío gratis desde 35 € · Tostado esta semana · Molemos para tu cafetera ·</div></div>
+
+<section class="band" id="tienda"><div class="wrap">
+  <h2>Nuestros cafés</h2>
+  <p style="color:var(--soft);max-width:44em">Todos son de especialidad (más de 84 puntos). Si no sabes cuál elegir, empieza por Huila: gusta a todo el mundo.</p>
+  <div class="filters" id="filters"></div>
+  <div class="shop" id="shop"></div>
+</div></section>
+
+<section class="band" id="como" style="background:var(--card)"><div class="wrap">
+  <h2>Cómo tostamos</h2>
+  <div class="how">
+    <div><h3>Lotes pequeños</h3><p>12 kg por tueste, curva propia para cada origen. Anotamos la fecha en cada bolsa.</p></div>
+    <div><h3>Molido a tu medida</h3><p>Espresso, italiana, filtro o prensa francesa. O en grano, si tienes molinillo.</p></div>
+    <div><h3>Bolsa con válvula</h3><p>Cierre zip y válvula para que el café respire y aguante fresco 6 semanas.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap split">
+  <div>
+    <h2>Envíos y dudas</h2>
+    <details><summary>¿Cuánto tarda el pedido?</summary><p>Pedidos antes de las 12:00 salen el mismo día. Entrega en 24-48 h en península.</p></details>
+    <details><summary>¿Cuánto cuesta el envío?</summary><p>4,90 €. Gratis en pedidos desde 35 €.</p></details>
+    <details><summary>¿Qué molienda elijo?</summary><p>Fina para espresso, media-fina para italiana, media para filtro y gruesa para prensa francesa.</p></details>
+    <details><summary>¿Puedo devolverlo?</summary><p>Si el café llega dañado o no es el que pediste, te lo cambiamos sin coste.</p></details>
+  </div>
+  <div class="news">
+    <h2 style="font-size:28px">Avisos de tueste</h2>
+    <p>Te escribimos cuando llega un origen nuevo. Un email al mes, como mucho.</p>
+    <form id="nform" novalidate><input id="n-mail" type="email" placeholder="tu@email.com" aria-label="Email" autocomplete="email"><button class="btn" type="submit">Apuntarme</button></form>
+    <div class="msg" id="n-msg" role="status"></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><h3>Tueste Lento</h3><p>Tostador de café de especialidad</p><p>Aviso legal · Privacidad · Envíos y devoluciones</p></div>
+  <div><h3>Contacto</h3><p>hola@tuestelento.example</p><p>Tel. 600 000 000</p></div>
+  <div><h3>Esta tienda</h3><p>Demo diseñada por ZORBO FORGE. ¿Quieres una así? zorbo.proyecto@gmail.com</p></div>
+</div></footer>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="shade" id="shade"></div>
+  <div class="dp" role="dialog" aria-modal="true" aria-labelledby="dt">
+    <div class="dh"><h3 id="dt">Tu carrito</h3><button class="x" id="closeCart" aria-label="Cerrar carrito">×</button></div>
+    <div class="ship" id="ship"></div>
+    <div class="lines" id="lines"></div>
+    <div class="df" id="df"></div>
+  </div>
+</div>
+
+<script>
+{
+const P=[
+ ["huila","Huila","Colombia","Medio","Chocolate con leche, caramelo y manzana roja.",9.9,"#c8102e","#ffd2dc"],
+ ["yirga","Yirgacheffe","Etiopía","Claro","Floral, té negro y limón. Ideal en filtro.",11.5,"#f2a541","#fff1d6"],
+ ["cerrado","Cerrado Mineiro","Brasil","Medio","Avellana tostada y cacao. Cuerpo redondo.",8.9,"#2a9d8f","#d6f3ef"],
+ ["huehue","Huehuetenango","Guatemala","Medio","Panela, naranja y almendra.",10.5,"#7b2cbf","#eadcff"],
+ ["sumatra","Sumatra Mandheling","Indonesia","Oscuro","Especiado, tierra mojada y chocolate negro.",9.5,"#3b2a20","#e9dccf"],
+ ["casa","Mezcla de la casa","Brasil y Colombia","Oscuro","Para espresso con leche: intenso y dulce.",8.5,"#2340c9","#dbe2ff"]
+];
+const sizes=[["250 g",1],["1 kg",3.4]];
+const grinds=["En grano","Espresso","Italiana","Filtro","Prensa francesa"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur=n=>n.toFixed(2).replace(".",",")+" €";
+const FREE=35,SHIP=4.9;
+const bagSvg=(c,l,name,w)=>`<svg viewBox="0 0 300 220" aria-hidden="true"><rect width="300" height="220" fill="${l}"/><ellipse cx="150" cy="208" rx="70" ry="7" fill="#000" opacity=".15"/><g transform="translate(95 10) scale(.62)" fill="${c}"><use href="#bag"/></g><g transform="translate(95 10) scale(.62)"><path d="M10 40h160l-8 280H18z" fill="url(#sh)"/><rect x="40" y="120" width="100" height="120" rx="6" fill="#fff"/><text x="90" y="160" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="16" fill="${c}"${name.split(" ")[0].length>7?' textLength="84" lengthAdjust="spacingAndGlyphs"':""}>${esc(name.split(" ")[0])}</text><path d="M60 180h60M60 196h40" stroke="${c}" stroke-width="5" opacity=".5"/><text x="90" y="228" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" fill="#555">${w}</text></g></svg>`;
+$("bagrow").innerHTML=P.slice(0,5).map((p,i)=>{const x=60+i*225,s=i===2?1.05:.88,y=i===2?0:24;return `<g transform="translate(${x} ${y}) scale(${s})"><use href="#bag" fill="${p[6]}"/><path d="M10 40h160l-8 280H18z" fill="url(#sh)"/><rect x="34" y="120" width="112" height="120" rx="8" fill="#fff"/><text x="90" y="166" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="17" fill="${p[6]}"${p[1].split(" ")[0].length>7?' textLength="98" lengthAdjust="spacingAndGlyphs"':""}>${esc(p[1].split(" ")[0])}</text><text x="90" y="192" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="14" fill="#444">${esc(p[2])}</text><text x="90" y="222" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" fill="#777">Tueste ${esc(p[3].toLowerCase())}</text></g>`}).join("");
+const F=["Todos","Claro","Medio","Oscuro"];let cur="Todos";
+$("filters").innerHTML=F.map(f=>`<button class="f" data-f="${f}" aria-pressed="${f===cur}">${f==="Todos"?"Todos":"Tueste "+f.toLowerCase()}</button>`).join("");
+const priceOf=(p,si)=>Math.round(p[5]*sizes[si][1]*10)/10;
+const renderShop=()=>{
+  const list=P.filter(p=>cur==="Todos"||p[3]===cur);
+  $("shop").innerHTML=list.length?list.map(p=>`<article class="p" data-id="${p[0]}">${bagSvg(p[6],p[7],p[1],"250 g")}<div class="pb"><div class="row"><h3>${esc(p[1])}</h3><span class="pr" data-pr>${eur(p[5])}</span></div><div class="meta"><span>${esc(p[2])}</span><span>Tueste ${esc(p[3].toLowerCase())}</span></div><p class="notes">${esc(p[4])}</p><div class="sel"><select data-s aria-label="Formato de ${esc(p[1])}">${sizes.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join("")}</select><select data-g aria-label="Molienda de ${esc(p[1])}">${grinds.map(g=>`<option>${g}</option>`).join("")}</select></div><button class="btn" data-add>Añadir al carrito</button></div></article>`).join(""):'<p class="empty">No hay cafés con ese tueste ahora mismo.</p>';
+  document.querySelectorAll(".f").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===cur));
+};
+$("filters").addEventListener("click",e=>{const b=e.target.closest(".f");if(b){cur=b.dataset.f;renderShop()}});
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem("tl-cart")||"[]").filter(l=>P.some(p=>p[0]===l.id))}catch(_){cart=[]}
+const save=()=>{try{localStorage.setItem("tl-cart",JSON.stringify(cart))}catch(_){}};
+$("shop").addEventListener("change",e=>{if(e.target.matches("[data-s]")){const a=e.target.closest(".p"),p=P.find(x=>x[0]===a.dataset.id);a.querySelector("[data-pr]").textContent=eur(priceOf(p,Number(e.target.value)))}});
+$("shop").addEventListener("click",e=>{
+  const b=e.target.closest("[data-add]");if(!b)return;
+  const a=b.closest(".p"),id=a.dataset.id,si=Number(a.querySelector("[data-s]").value),g=a.querySelector("[data-g]").value;
+  const ex=cart.find(l=>l.id===id&&l.si===si&&l.g===g);ex?ex.q++:cart.push({id,si,g,q:1});
+  save();renderCart();b.textContent="Añadido ✓";b.classList.add("added");setTimeout(()=>{b.textContent="Añadir al carrito";b.classList.remove("added")},1400);
+});
+const renderCart=()=>{
+  const n=cart.reduce((a,l)=>a+l.q,0);$("count").textContent=n;
+  const sub=cart.reduce((a,l)=>a+priceOf(P.find(p=>p[0]===l.id),l.si)*l.q,0);
+  const left=Math.max(0,FREE-sub);
+  $("ship").innerHTML=(left>0?`Te faltan <b>${eur(left)}</b> para el envío gratis.`:`<b>¡Envío gratis!</b>`)+`<div class="track"><i style="width:${Math.min(100,sub/FREE*100).toFixed(0)}%"></i></div>`;
+  $("lines").innerHTML=cart.length?cart.map((l,i)=>{const p=P.find(x=>x[0]===l.id),pr=priceOf(p,l.si);return `<div class="li"><div class="sw" style="background:${p[6]}"></div><div><b>${esc(p[1])}</b><small>${sizes[l.si][0]} · ${esc(l.g)}</small><div class="qty"><button data-m="${i}" aria-label="Quitar uno">−</button><span>${l.q}</span><button data-p="${i}" aria-label="Añadir uno">+</button></div></div><div class="lp">${eur(pr*l.q)}</div></div>`}).join(""):'<p style="color:var(--soft);padding:20px 0">Tu carrito está vacío. Prueba con Huila, es nuestro favorito.</p>';
+  const ship=sub===0||left===0?0:SHIP;
+  $("df").innerHTML=`<div class="row"><span>Subtotal</span><span>${eur(sub)}</span></div><div class="row"><span>Envío</span><span>${sub===0?"—":ship?eur(ship):"Gratis"}</span></div><div class="row tot"><span>Total</span><span>${eur(sub+ship)}</span></div><button class="btn" id="pay" ${cart.length?"":"disabled"}>Pagar con tarjeta o Bizum</button><div class="paid" id="paid"></div>`;
+};
+$("lines").addEventListener("click",e=>{const m=e.target.closest("[data-m]"),p=e.target.closest("[data-p]");if(m){const i=Number(m.dataset.m);cart[i].q--;if(!cart[i].q)cart.splice(i,1)}else if(p){cart[Number(p.dataset.p)].q++}else return;save();renderCart()});
+$("df").addEventListener("click",e=>{if(e.target.id!=="pay")return;const box=$("paid");box.innerHTML="<b>Pago simulado.</b> En la tienda real aquí se abre la pasarela (tarjeta o Bizum) y llega un email de confirmación al cliente y al negocio.";box.classList.add("show")});
+const dr=$("drawer");let lastFocus=null;
+const open=()=>{lastFocus=document.activeElement;dr.classList.add("open");dr.setAttribute("aria-hidden","false");$("closeCart").focus()};
+const close=()=>{dr.classList.remove("open");dr.setAttribute("aria-hidden","true");lastFocus&&lastFocus.focus()};
+$("openCart").addEventListener("click",open);$("closeCart").addEventListener("click",close);$("shade").addEventListener("click",close);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&dr.classList.contains("open"))close()});
+$("nform").addEventListener("submit",e=>{e.preventDefault();const v=$("n-mail").value.trim();$("n-msg").textContent=/^\S+@\S+\.\S+$/.test(v)?"¡Apuntado! (demo: no se guarda ningún email)":"Revisa el email."});
+renderShop();renderCart();
+}
+</script>
+</body>
+</html>

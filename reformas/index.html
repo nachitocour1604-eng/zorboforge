@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cantera reformas</title>
+<meta name="claude:search" content="Web de ejemplo de una empresa de reformas, hecha como demo. Incluye calculadora de presupuesto orientativo por tipo de obra, metros y calidades, comparador antes y después con deslizador, proceso de trabajo, preguntas frecuentes y formulario de contacto. Estilo de obra con naranja de seguridad, gris pizarra y una ilustración de un piso en sección.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday y de confianza: una empresa de reformas seria, clara con los precios
+   IDEA el plano de obra y la cinta de balizamiento: medidas, cotas y naranja de seguridad
+   PICTURE sección de un piso en obra (cocina nueva, baño a medias, andamio) a lo ancho del hero
+   COLOUR blanco, naranja seguridad #ff5a1f dominante, pizarra #1e2a33 de apoyo, amarillo cinta de acento
+   TYPE Archivo 900 + Archivo
+   LAYOUT portátil: titular arriba a todo lo ancho con la sección del piso debajo; calculadora en dos columnas (entradas y resultado); móvil en una columna con resultado fijo */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#11181d);--ink:light-dark(#1e2a33,#eef2f4);--soft:light-dark(#5b6b76,#a7b5be);--or:#ff5a1f;--ort:light-dark(#d9440f,#ff7a47);--sl:#1e2a33;--yel:#ffc82c;--card:light-dark(#f2f4f5,#1a242b);--line:light-dark(#dbe1e4,#2c3a43)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,48px);margin-bottom:12px}
+h3{font-size:20px;font-weight:800}
+p{margin:0 0 12px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.demo{background:var(--sl);color:#dfe6ea;font-size:13px;text-align:center;padding:6px 16px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto;position:relative}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
+.logo i{width:26px;height:26px;background:var(--or);clip-path:polygon(0 100%,50% 0,100% 100%)}
+.links{display:flex;gap:22px;align-items:center}
+.links a{text-decoration:none;font-weight:500}
+.links a:hover{color:var(--ort)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:6px;border:0;font:800 16px Archivo,sans-serif;text-decoration:none;cursor:pointer;background:var(--or);color:#fff}
+.btn:hover{background:#e84a12}
+.btn.dk{background:var(--sl);color:#fff}
+.btn.ln{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.menu-btn{display:none;background:none;border:0;color:var(--ink);width:46px;height:46px;cursor:pointer}
+.hero{padding:clamp(28px,5vw,56px) max(5vw,16px) 0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:28px}
+.hero h1{font-size:clamp(42px,7vw,84px)}
+.hero h1 span{color:var(--ort)}
+.hero p{font-size:18px;color:var(--soft);margin:0 0 18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.scene{background:var(--card);border-radius:20px 20px 0 0;overflow:hidden}
+.scene svg{display:block;width:100%;height:auto}
+.tape{background:repeating-linear-gradient(-45deg,var(--yel) 0 22px,#1e2a33 22px 44px);height:14px}
+.trust{background:var(--sl);color:#fff}
+.trust .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;padding:24px max(5vw,16px)}
+.trust b{display:block;font-size:26px;font-weight:900;color:var(--yel)}
+.trust span{color:#c3ced5;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.sv{background:var(--card);border-radius:14px;padding:22px;display:grid;gap:8px;align-content:start}
+.sv svg{width:44px;height:44px}
+.sv p{color:var(--soft);margin:0;font-size:15px}
+.sv .from{font-weight:800;color:var(--ort);white-space:nowrap}
+.calc{background:var(--card)}
+.cbox{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-top:20px}
+.panel{background:var(--bg);border-radius:16px;padding:clamp(18px,3vw,28px);display:grid;gap:20px;align-content:start}
+.lbl{font-weight:800;margin-bottom:8px;display:flex;justify-content:space-between;gap:12px}
+.lbl output{color:var(--ort);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:6px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 15px Archivo,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--or);background:color-mix(in srgb,var(--or) 12%,transparent);font-weight:800}
+input[type=range]{width:100%;accent-color:var(--or);height:44px}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.checks label{display:flex;gap:10px;align-items:center;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:6px;cursor:pointer;font-size:15px}
+.checks input{width:20px;height:20px;accent-color:var(--or);flex:none}
+.res{background:var(--sl);color:#fff;border-radius:16px;padding:clamp(18px,3vw,28px);align-self:start;position:sticky;top:86px}
+.res .big{font-size:clamp(34px,5vw,50px);font-weight:900;letter-spacing:-.02em;line-height:1.05;margin:4px 0 6px;white-space:nowrap}
+.res .sub{color:#c3ced5;font-size:15px}
+.bars{display:grid;gap:10px;margin:18px 0}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--yel)}
+.bar span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.wa-prev{background:#0f3b2a;border-radius:12px;padding:12px 14px;font-size:14px;color:#d9f5e6;white-space:pre-wrap;margin:14px 0}
+.res .btn{width:100%}
+.copied{font-size:14px;color:var(--yel);min-height:1.2em;margin-top:6px}
+.ba{position:relative;border-radius:16px;overflow:hidden;margin-top:20px;--p:50%;background:var(--card)}
+.ba svg{display:block;width:100%;height:auto}
+.ba .after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--p))}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--p);width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.2);pointer-events:none}
+.ba .handle::after{content:"";position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:var(--or);border:3px solid #fff}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .tagl,.ba .tagr{position:absolute;top:12px;background:rgba(30,42,51,.85);color:#fff;font-weight:800;font-size:14px;padding:4px 10px;border-radius:6px}
+.ba .tagl{left:12px}.ba .tagr{right:12px;background:var(--or)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px;counter-reset:s}
+.st{border-top:4px solid var(--or);padding-top:14px}
+.st small{font-weight:800;color:var(--ort)}
+.st p{color:var(--soft);font-size:15px;margin:6px 0 0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:800;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;color:var(--ort)}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--card);border-radius:16px;padding:clamp(18px,3vw,28px)}
+form label{display:grid;gap:6px;font-weight:500;font-size:15px}
+.full{grid-column:1/-1}
+input:not([type=range]):not([type=checkbox]),select,textarea{font:16px Archivo,sans-serif;min-height:48px;padding:10px 12px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:100px;resize:vertical}
+.ok{display:none;background:var(--sl);color:#fff;border-radius:12px;padding:16px;grid-column:1/-1}
+.ok.show{display:block}
+.err{color:var(--ort);font-size:14px;margin:0}
+.zones{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.zones span{background:var(--card);padding:4px 12px;border-radius:999px;font-size:15px}
+footer{background:var(--sl);color:#c3ced5;padding:40px max(5vw,16px)}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;font-size:15px}
+footer h3{color:#fff;font-size:17px;margin-bottom:8px}
+footer p{margin:0 0 4px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.cbox,.split{grid-template-columns:minmax(0,1fr)}.res{position:static}}
+@media (max-width:720px){.hero .top{grid-template-columns:minmax(0,1fr)}.menu-btn{display:block}.links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);flex-direction:column;align-items:stretch;gap:0;padding:8px max(5vw,16px) 16px;border-bottom:1px solid var(--line)}.links.open-m{display:flex}.links a{padding:12px 0;border-bottom:1px solid var(--line)}.links .btn{margin-top:10px;color:#fff}}
+@media (max-width:520px){.grid,.steps,.checks,form{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:6.5em minmax(0,1fr) auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Web de ejemplo hecha por ZORBO FORGE. Empresa, precios y datos inventados para la demo. <a href="../" style="color:inherit;text-decoration:underline;white-space:nowrap">Ver más ejemplos</a></div>
+<header>
+  <nav class="nav" aria-label="Principal">
+    <a class="logo" href="#inicio"><i></i>Cantera Reformas</a>
+    <button class="menu-btn" id="mbtn" aria-label="Abrir menú" aria-expanded="false"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="links" id="links">
+      <a href="#servicios">Servicios</a>
+      <a href="#calculadora">Calcular precio</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#faq">Dudas</a>
+      <a class="btn" href="#contacto">Pedir visita</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="inicio"><div class="wrap">
+  <div class="top">
+    <h1>Reformas con <span>precio cerrado</span> y fecha de fin.</h1>
+    <div>
+      <p>Baños, cocinas y pisos completos. Te damos presupuesto por partidas en 48 horas y un solo encargado de principio a fin.</p>
+      <div class="cta"><a class="btn" href="#calculadora">Calcula tu reforma</a><a class="btn ln" href="#contacto">Pedir visita gratis</a></div>
+    </div>
+  </div>
+  <div class="scene">
+    <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Ilustración de un piso en obra: cocina nueva, baño en reforma y andamio">
+      <defs>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7efe6"/><stop offset="1" stop-color="#eadccd"/></linearGradient>
+        <linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#c58b55"/><stop offset="1" stop-color="#a86f3e"/></linearGradient>
+        <pattern id="tile" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#e9f1f3"/><path d="M0 .5h28M.5 0v28" stroke="#c4d3d8" stroke-width="1.5"/></pattern>
+        <pattern id="brick" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" fill="#c9714a"/><path d="M0 19.5h40M20 0v10M0 10h40M.5 10v10" stroke="#a75535" stroke-width="2"/></pattern>
+      </defs>
+      <rect width="1200" height="420" fill="#d8e4ea"/>
+      <rect x="40" y="40" width="1120" height="380" fill="#5b6b76"/>
+      <rect x="60" y="60" width="520" height="340" fill="url(#wall)"/>
+      <rect x="600" y="60" width="300" height="340" fill="url(#tile)"/>
+      <rect x="760" y="60" width="140" height="200" fill="url(#brick)"/>
+      <rect x="920" y="60" width="220" height="340" fill="#efe7dc"/>
+      <rect x="60" y="380" width="1080" height="20" fill="#8c7a6b"/>
+      <rect x="60" y="370" width="520" height="12" fill="url(#wood)"/>
+      <rect x="90" y="250" width="440" height="120" rx="4" fill="#1e2a33"/>
+      <rect x="90" y="236" width="440" height="16" fill="#f2f2f2"/>
+      <g fill="#2f3f4a"><rect x="102" y="262" width="96" height="98" rx="3"/><rect x="210" y="262" width="96" height="98" rx="3"/><rect x="318" y="262" width="96" height="98" rx="3"/><rect x="426" y="262" width="92" height="98" rx="3"/></g>
+      <g fill="#ffc82c"><rect x="186" y="300" width="4" height="22" rx="2"/><rect x="294" y="300" width="4" height="22" rx="2"/><rect x="402" y="300" width="4" height="22" rx="2"/><rect x="434" y="300" width="4" height="22" rx="2"/></g>
+      <rect x="110" y="96" width="200" height="90" rx="4" fill="#1e2a33"/>
+      <rect x="330" y="96" width="200" height="90" rx="4" fill="#1e2a33"/>
+      <rect x="250" y="210" width="80" height="26" rx="4" fill="#9aa8b1"/>
+      <path d="M380 236v-36h8v-10h20" stroke="#9aa8b1" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <circle cx="160" cy="226" r="10" fill="#ff5a1f"/><rect x="146" y="222" width="28" height="14" rx="4" fill="#ff5a1f"/>
+      <g opacity=".9"><rect x="470" y="190" width="10" height="46" fill="#4f7a3a"/><circle cx="475" cy="180" r="18" fill="#6aa84f"/></g>
+      <rect x="640" y="270" width="120" height="90" rx="40" fill="#fff"/><rect x="640" y="270" width="120" height="30" rx="10" fill="#f4f7f8"/>
+      <rect x="660" y="230" width="80" height="44" rx="6" fill="#fff"/>
+      <path d="M840 120v40" stroke="#9aa8b1" stroke-width="6"/><circle cx="840" cy="166" r="12" fill="#9aa8b1"/>
+      <g stroke="#ffc82c" stroke-width="6"><path d="M960 400V90M1100 400V90M960 160h140M960 260h140M960 360h140"/><path d="M960 160l140 100M1100 260l-140 100" stroke-width="4"/></g>
+      <rect x="950" y="150" width="160" height="12" fill="url(#wood)"/>
+      <rect x="950" y="250" width="160" height="12" fill="url(#wood)"/>
+      <rect x="990" y="210" width="44" height="40" rx="4" fill="#ff5a1f"/><rect x="986" y="206" width="52" height="8" rx="3" fill="#d9440f"/>
+      <rect x="1050" y="326" width="40" height="34" fill="#c3ced5"/><path d="M1050 326l20-14 20 14" fill="#9aa8b1"/>
+      <g fill="none" stroke="#ff5a1f" stroke-width="2.5"><path d="M60 30h520M60 24v12M580 24v12"/></g>
+      <text x="320" y="24" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="16" fill="#1e2a33">Cocina · 4,20 m</text>
+      <text x="750" y="24" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="16" fill="#1e2a33">Baño · 2,40 m</text>
+      <path d="M600 30h300M600 24v12M900 24v12" stroke="#ff5a1f" stroke-width="2.5" fill="none"/>
+    </svg>
+  </div>
+</div></section>
+<div class="tape"></div>
+<div class="trust"><div class="wrap">
+  <div><b>48 h</b><span>presupuesto por partidas, por escrito</span></div>
+  <div><b>1 encargado</b><span>un solo teléfono durante toda la obra</span></div>
+  <div><b>Fecha en contrato</b><span>con el día de fin firmado</span></div>
+  <div><b>2 años</b><span>de garantía en mano de obra</span></div>
+</div></div>
+
+<section class="band" id="servicios"><div class="wrap">
+  <h2>Qué hacemos</h2>
+  <p style="color:var(--soft);max-width:44em">Nos encargamos de todo: permisos, desescombro, fontanería, electricidad y limpieza final. Tú solo eliges acabados.</p>
+  <div class="grid" id="svc"></div>
+</div></section>
+
+<section class="band calc" id="calculadora"><div class="wrap">
+  <h2>¿Cuánto cuesta tu reforma?</h2>
+  <p style="color:var(--soft);max-width:44em">Precio orientativo en 30 segundos. Para el precio cerrado vamos a verlo sin coste.</p>
+  <div class="cbox">
+    <div class="panel">
+      <div><div class="lbl">Tipo de reforma</div><div class="chips" id="c-type"></div></div>
+      <div><div class="lbl"><label for="c-m2">Superficie</label><output id="o-m2">6 m²</output></div><input type="range" id="c-m2" min="3" max="20" value="6"></div>
+      <div><div class="lbl">Calidades</div><div class="chips" id="c-q"></div></div>
+      <div><div class="lbl">Extras</div><div class="checks" id="c-ex"></div></div>
+    </div>
+    <aside class="res" aria-live="polite">
+      <div class="sub">Precio orientativo, IVA incluido</div>
+      <div class="big" id="r-big"></div>
+      <div class="sub" id="r-time"></div>
+      <div class="bars" id="r-bars"></div>
+      <div class="sub">Mensaje que nos llegaría por WhatsApp:</div>
+      <div class="wa-prev" id="r-msg"></div>
+      <button class="btn" id="r-copy">Copiar y pedir visita</button>
+      <div class="copied" id="r-copied" role="status"></div>
+    </aside>
+  </div>
+</div></section>
+
+<section class="band" id="trabajos"><div class="wrap split">
+  <div>
+    <h2>Antes y después</h2>
+    <p>Baño de 5 m² en un piso de los años 70. Plato de ducha a ras de suelo, mueble suspendido y azulejo grande para que parezca más amplio.</p>
+    <p style="color:var(--soft)">Arrastra la línea para comparar. Obra de 12 días laborables.</p>
+  </div>
+  <div class="ba" id="ba">
+    <svg viewBox="0 0 600 400" role="img" aria-label="Baño antiguo con bañera y azulejo pequeño">
+      <defs><pattern id="old" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#cfd9a8"/><path d="M0 .5h24M.5 0v24" stroke="#a7b37a" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#b9805a"/></pattern></defs>
+      <rect width="600" height="400" fill="url(#old)"/>
+      <rect y="320" width="600" height="80" fill="#8a6a4f"/>
+      <rect x="40" y="230" width="300" height="100" rx="16" fill="#f1e9d8"/><rect x="40" y="230" width="300" height="20" rx="10" fill="#e3d6bd"/>
+      <path d="M300 120v80" stroke="#9c9c9c" stroke-width="6"/><circle cx="300" cy="112" r="14" fill="#9c9c9c"/>
+      <rect x="400" y="180" width="140" height="150" fill="#d8c7a4"/><ellipse cx="470" cy="180" rx="56" ry="18" fill="#efe6d4"/>
+      <rect x="420" y="70" width="100" height="80" rx="40" fill="#b8c4c8" stroke="#8a7a5a" stroke-width="6"/>
+      <rect x="440" y="250" width="60" height="6" fill="#a08a64"/>
+    </svg>
+    <div class="after" aria-hidden="true">
+      <svg viewBox="0 0 600 400">
+        <defs><linearGradient id="nw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5f5f2"/><stop offset="1" stop-color="#e2e4e1"/></linearGradient></defs>
+        <rect width="600" height="400" fill="url(#nw)"/>
+        <g stroke="#d7d9d5" stroke-width="2"><path d="M0 120h600M0 240h600M200 0v320M400 0v320"/></g>
+        <rect y="320" width="600" height="80" fill="#9c9690"/>
+        <rect x="30" y="40" width="210" height="282" fill="#cfe3ea" opacity=".55"/>
+        <path d="M240 40v282" stroke="#1e2a33" stroke-width="4"/>
+        <rect x="30" y="316" width="210" height="8" fill="#bdbab4"/>
+        <path d="M120 60v40" stroke="#1e2a33" stroke-width="6"/><rect x="92" y="96" width="56" height="8" rx="4" fill="#1e2a33"/>
+        <rect x="360" y="190" width="200" height="64" rx="6" fill="#b07a48"/><rect x="360" y="182" width="200" height="12" rx="4" fill="#fafafa"/>
+        <path d="M460 160v22" stroke="#1e2a33" stroke-width="5"/><path d="M460 160h16" stroke="#1e2a33" stroke-width="5"/>
+        <rect x="390" y="60" width="140" height="96" rx="8" fill="#dfe8ea" stroke="#1e2a33" stroke-width="4"/>
+        <rect x="290" y="240" width="40" height="80" rx="8" fill="#fff"/><g opacity=".9"><rect x="560" y="250" width="8" height="70" fill="#4f7a3a"/><circle cx="564" cy="244" r="22" fill="#6aa84f"/></g>
+      </svg>
+    </div>
+    <div class="handle"></div>
+    <span class="tagl">Antes</span><span class="tagr">Después</span>
+    <input type="range" min="0" max="100" value="50" id="ba-r" aria-label="Comparar antes y después">
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="wrap">
+  <h2>Así trabajamos</h2>
+  <div class="steps">
+    <div class="st"><small>Paso 1</small><h3>Visita gratis</h3><p>Vamos, medimos y escuchamos lo que quieres. Sin compromiso.</p></div>
+    <div class="st"><small>Paso 2</small><h3>Presupuesto en 48 h</h3><p>Por partidas, con marcas y modelos. Lo que firmas es lo que pagas.</p></div>
+    <div class="st"><small>Paso 3</small><h3>Obra con fecha</h3><p>Fotos del avance cada viernes por WhatsApp. Un único encargado.</p></div>
+    <div class="st"><small>Paso 4</small><h3>Entrega y garantía</h3><p>Limpieza final, repaso contigo y 2 años de garantía.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap split">
+  <div>
+    <h2>Dudas habituales</h2>
+    <details><summary>¿El presupuesto puede subir durante la obra?</summary><p>Solo si tú pides un cambio. Cualquier extra se aprueba por escrito, con precio, antes de hacerlo.</p></details>
+    <details><summary>¿Necesito licencia de obra?</summary><p>Para baños y cocinas suele bastar una comunicación previa al ayuntamiento. Nosotros la tramitamos.</p></details>
+    <details><summary>¿Puedo seguir viviendo en casa?</summary><p>En baños y cocinas, sí. Protegemos el resto de la vivienda y limpiamos cada día.</p></details>
+    <details><summary>¿Cómo se paga?</summary><p>30 % al firmar, 40 % a mitad de obra y 30 % a la entrega, con factura.</p></details>
+  </div>
+  <div>
+    <h2 style="font-size:28px">Zonas donde trabajamos</h2>
+    <p style="color:var(--soft)">Ciudad y área metropolitana, hasta 30 km. Fuera de esa zona, pregúntanos.</p>
+    <div class="zones"><span>Centro</span><span>Ensanche</span><span>Casco antiguo</span><span>Zona norte</span><span>Polígono sur</span><span>Pueblos del área</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="contacto" style="padding-top:0"><div class="wrap split">
+  <div>
+    <h2>Pide tu visita gratis</h2>
+    <p>Te llamamos en el día para fijar la visita. Si tienes fotos o un plano, adjúntalas luego por WhatsApp.</p>
+    <p><b>Tel. 600 000 000</b><br>hola@canterareformas.example<br>Lunes a viernes, 8:00 a 18:00</p>
+  </div>
+  <form id="cform" novalidate>
+    <label>Nombre<input id="f-name" autocomplete="name"></label>
+    <label>Teléfono<input id="f-tel" type="tel" inputmode="tel" autocomplete="tel"></label>
+    <label class="full">Qué quieres reformar<select id="f-type"><option>Baño</option><option>Cocina</option><option>Piso completo</option><option>Pintura</option><option>Otra cosa</option></select></label>
+    <label class="full">Cuéntanos un poco<textarea id="f-msg" placeholder="Por ejemplo: cambiar bañera por plato de ducha, piso de 1975"></textarea></label>
+    <p class="err full" id="f-err" role="alert"></p>
+    <button class="btn full" type="submit">Pedir visita</button>
+    <div class="ok" id="f-ok" role="status"></div>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <div><h3>Cantera Reformas</h3><p>Reformas integrales, baños y cocinas</p><p>Aviso legal · Privacidad · Cookies</p></div>
+  <div><h3>Contacto</h3><p>Tel. 600 000 000</p><p>hola@canterareformas.example</p></div>
+  <div><h3>Esta web</h3><p>Demo diseñada por ZORBO FORGE. ¿Quieres una así? zorbo.proyecto@gmail.com</p></div>
+</div></footer>
+
+<script>
+{
+const ic={b:'<path d="M6 26h36v6a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z" fill="#ff5a1f"/><path d="M10 26V12a5 5 0 0 1 10 0" stroke="currentColor" stroke-width="3" fill="none"/>',k:'<rect x="6" y="20" width="36" height="22" rx="2" fill="#ff5a1f"/><rect x="6" y="16" width="36" height="5" fill="currentColor"/><circle cx="16" cy="10" r="3" fill="currentColor"/><circle cx="30" cy="10" r="3" fill="currentColor"/>',h:'<path d="M6 22L24 8l18 14v20H6z" fill="#ff5a1f"/><rect x="19" y="28" width="10" height="14" fill="currentColor"/>',p:'<rect x="8" y="8" width="26" height="12" rx="2" fill="#ff5a1f"/><path d="M34 14h6v10H22v8" stroke="currentColor" stroke-width="3" fill="none"/><rect x="18" y="32" width="8" height="10" rx="2" fill="currentColor"/>',f:'<rect x="6" y="30" width="36" height="12" fill="#ff5a1f"/><path d="M6 30l8-8h20l8 8" fill="currentColor"/>',e:'<path d="M26 4L12 26h10l-4 18 16-24H24z" fill="#ff5a1f"/>'};
+const svc=[["b","Baños","Plato de ducha, mamparas, sanitarios suspendidos y azulejo a tu gusto.","desde 4.500 €"],["k","Cocinas","Muebles a medida, encimeras, electrodomésticos e iluminación.","desde 7.900 €"],["h","Pisos completos","Distribución nueva, instalaciones al día y acabados de una vez.","desde 450 €/m²"],["p","Pintura","Alisado de gotelé, pintura lavable y techos.","desde 9 €/m²"],["f","Suelos","Tarima, porcelánico y microcemento sin levantar el antiguo.","desde 38 €/m²"],["e","Electricidad y fontanería","Boletín eléctrico, cambio de tuberías y calderas.","presupuesto en 48 h"]];
+const types=[["Baño",900,1400,[3,10],5,8],["Cocina",1100,1700,[5,20],8,12],["Piso completo",450,800,[40,160],80,0],["Pintura",10,16,[30,200],80,0]];
+const qs=[["Básica",.85],["Media",1],["Alta",1.35]];
+const extras=[["Retirar bañera y plato a ras",650],["Ventana nueva",480],["Suelo radiante",1400],["Licencia y gestión",250]];
+const $=id=>document.getElementById(id);
+const eur=n=>Math.round(n/50)*50;
+const fmt=n=>String(eur(n)).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" €";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("svc").innerHTML=svc.map(([i,t,d,f])=>`<div class="sv"><svg viewBox="0 0 48 48" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}</p><span class="from">${f}</span></div>`).join("");
+const S={t:0,q:1,ex:new Set()};
+const m2=$("c-m2");
+const setType=i=>{S.t=i;const [,, ,r,def]=types[i];m2.min=r[0];m2.max=r[1];m2.step=r[1]>50?5:1;m2.value=def};
+$("c-type").innerHTML=types.map((t,i)=>`<button class="chip" data-t="${i}">${t[0]}</button>`).join("");
+$("c-q").innerHTML=qs.map((q,i)=>`<button class="chip" data-q="${i}">${q[0]}</button>`).join("");
+$("c-ex").innerHTML=extras.map((x,i)=>`<label><input type="checkbox" data-x="${i}">${x[0]}</label>`).join("");
+const calc=()=>{
+  const [name,lo,hi]=types[S.t],q=qs[S.q][1],m=Number(m2.value);
+  const ex=[...S.ex].reduce((a,i)=>a+extras[i][1],0);
+  const a=lo*m*q+ex,b=hi*m*q+ex;
+  $("o-m2").textContent=m+" m²";
+  $("r-big").textContent=fmt(a)+" – "+fmt(b);
+  const days=Math.max(3,Math.round(S.t===2?m*.55:S.t===3?m/25+2:m*1.4+4));
+  $("r-time").textContent="Duración aproximada: "+days+" días laborables";
+  const mid=(a+b)/2-ex,parts=S.t===3?[["Mano de obra",.7],["Pintura y material",.3]]:[["Mano de obra",.42],["Materiales",.38],["Instalaciones",.2]];
+  const rows=parts.map(([l,p])=>[l,mid*p]);if(ex)rows.push(["Extras",ex]);
+  const mx=Math.max(...rows.map(r=>r[1]));
+  $("r-bars").innerHTML=rows.map(([l,v])=>`<div class="bar"><span>${l}</span><i style="width:${(v/mx*100).toFixed(1)}%"></i><span>${fmt(v)}</span></div>`).join("");
+  const exs=[...S.ex].map(i=>extras[i][0].toLowerCase());
+  $("r-msg").textContent=`Hola, quiero reformar: ${name.toLowerCase()} de ${m} m², calidades ${qs[S.q][0].toLowerCase()}${exs.length?", con "+exs.join(", "):""}. La calculadora me da ${fmt(a)} – ${fmt(b)}. ¿Podéis venir a verlo?`;
+  document.querySelectorAll("[data-t]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.t)===S.t));
+  document.querySelectorAll("[data-q]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.q)===S.q));
+  $("r-copied").textContent="";
+};
+$("c-type").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){setType(Number(b.dataset.t));calc()}});
+$("c-q").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(b){S.q=Number(b.dataset.q);calc()}});
+$("c-ex").addEventListener("change",e=>{const i=Number(e.target.dataset.x);e.target.checked?S.ex.add(i):S.ex.delete(i);calc()});
+m2.addEventListener("input",calc);
+$("r-copy").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText($("r-msg").textContent);$("r-copied").textContent="Copiado. En la web real se abre WhatsApp con este mensaje ya escrito."}
+  catch(_){$("r-copied").textContent="En la web real se abre WhatsApp con este mensaje ya escrito."}
+  $("f-msg").value=$("r-msg").textContent;$("f-type").value=types[S.t][0];
+  setTimeout(()=>$("contacto").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}),600);
+});
+setType(0);calc();
+const ba=$("ba");$("ba-r").addEventListener("input",e=>ba.style.setProperty("--p",e.target.value+"%"));
+$("cform").addEventListener("submit",e=>{
+  e.preventDefault();
+  const n=$("f-name").value.trim(),t=$("f-tel").value.replace(/\s/g,"");
+  if(!n||!/^\+?\d{9,13}$/.test(t)){$("f-err").textContent="Pon tu nombre y un teléfono válido.";return}
+  $("f-err").textContent="";
+  $("f-ok").innerHTML=`<b>Gracias, ${esc(n)}.</b> Te llamamos hoy para fijar la visita de tu ${esc($("f-type").value.toLowerCase())}.<br><small>Demo: en la web real el aviso llega al email y al móvil de la empresa.</small>`;
+  $("f-ok").classList.add("show");
+});
+const mb=$("mbtn"),ln=$("links");
+mb.addEventListener("click",()=>{const o=ln.classList.toggle("open-m");mb.setAttribute("aria-expanded",o)});
+ln.addEventListener("click",e=>{if(e.target.closest("a")){ln.classList.remove("open-m");mb.setAttribute("aria-expanded","false")}});
+}
+</script>
+</body>
+</html>
